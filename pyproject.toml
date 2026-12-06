@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok-second-opinion"
+version = "0.1.0"
+description = "Ask Grok to independently review a git diff and get an evidence-checked report. Uses the local Grok CLI; no API key."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "SOOHA CHOI" }]
+keywords = ["grok", "xai", "ai-agents", "code-review", "cli", "verification"]
+dependencies = []
+
+[project.scripts]
+grok-second-opinion = "grok_second_opinion.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
