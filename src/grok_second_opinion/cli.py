@@ -28,7 +28,12 @@ def get_diff(args) -> str:
         cmd.append("--staged")
     if args.range:
         cmd.append(args.range)
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        proc = subprocess.run(
+            cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
+        )
+    except FileNotFoundError:
+        raise SystemExit("git is not installed or not on PATH")
     if proc.returncode != 0:
         raise SystemExit(f"git diff failed: {proc.stderr.strip()[:200]}")
     return proc.stdout
