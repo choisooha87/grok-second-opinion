@@ -97,7 +97,7 @@ python -m build
 python -m twine check --strict dist/*
 ```
 
-CI (`.github/workflows/ci.yml`) runs the tests on Python 3.9–3.13 with the mock backend, then builds the sdist and wheel, checks their metadata, and smoke-tests the installed wheel on every push and pull request.
+CI (`.github/workflows/ci.yml`) runs the tests on Python 3.10–3.13 with the mock backend, then builds the sdist and wheel, checks their metadata, and smoke-tests the installed wheel on every push and pull request.
 
 The tests use a mock backend only, so they need neither Grok nor network. Live behaviour with the real Grok CLI was checked by hand on one tiny diff (the example above); there is no automated live test.
 
