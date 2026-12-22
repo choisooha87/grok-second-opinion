@@ -1,20 +1,51 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "grok-second-opinion"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Ask Grok to independently review a git diff and get an evidence-checked report. Uses the local Grok CLI; no API key."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [{ name = "SOOHA CHOI" }]
-keywords = ["grok", "xai", "ai-agents", "code-review", "cli", "verification"]
+keywords = ["grok", "xai", "ai-agents", "code-review", "cli", "verification", "git-diff"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1.2", "twine>=6"]
+
+[project.urls]
+Homepage = "https://github.com/choisooha87/grok-second-opinion"
+Repository = "https://github.com/choisooha87/grok-second-opinion"
+Issues = "https://github.com/choisooha87/grok-second-opinion/issues"
+Changelog = "https://github.com/choisooha87/grok-second-opinion/commits/main"
 
 [project.scripts]
 grok-second-opinion = "grok_second_opinion.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "grok_second_opinion.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
